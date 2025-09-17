@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La3ba - قناة يوتيوب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1f2d 0%, #11141f 100%);
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* القائمة الجانبية */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 80px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            z-index: 1001;
+            border-left: 2px solid #2a7fff;
+        }
+        
+        .sidebar-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #2a7fff;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .sidebar-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+        
+        .sidebar-nav a {
+            color: #f0f0f0;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .sidebar-nav a:hover {
+            color: #2a7fff;
+            background: rgba(42, 127, 255, 0.1);
+        }
+        
+        .sidebar-nav a i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-nav a span {
+            font-size: 0.8rem;
+        }
+        
+        /* علم فلسطين معكوس */
+        .inverted-palestine-flag {
+            width: 60px;
+            height: 40px;
+            margin-top: auto;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            transform: scaleX(1);
+        }
+        
+        .inverted-palestine-flag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                #000000 0%, #000000 33.33%, 
+                #FFFFFF 33.33%, #FFFFFF 66.66%, 
+                #007A3D 66.66%, #007A3D 100%);
+        }
+        
+        .inverted-palestine-flag::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-left: 30px solid #CE1126;
+        }
+        
+        .main-content {
+            margin-right: 80px;
+            width: calc(100% - 80px);
+            min-height: 100vh;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 20px;
+            position: fixed;
+            width: calc(100% - 80px);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #2a7fff;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #2a7fff;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #2a7fff;
+            text-shadow: 0 0 5px rgba(42, 127, 255, 0.5);
+        }
+        
+        .palestine-flag {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 0 15px;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .palestine-flag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                #000000 0%, #000000 33.33%, 
+                #FFFFFF 33.33%, #FFFFFF 66.66%, 
+                #007A3D 66.66%, #007A3D 100%);
+            z-index: -1;
+        }
+        
+        .palestine-flag::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: 20px solid transparent;
+            border-bottom: 20px solid transparent;
+            border-right: 30px solid #CE1126;
+            z-index: -1;
+        }
+        
+        .palestine-text {
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover {
+            color: #2a7fff;
+            background: rgba(42, 127, 255, 0.1);
+        }
+        
+        .hero {
+            padding: 150px 15px 80px;
+            text-align: center;
+            background: url('/Screenshot\ 2025-09-16\ 152428.png') no-repeat center center/cover;
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2a7fff;
+            text-shadow: 0 0 10px rgba(42, 127, 255, 0.7);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #2a7fff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid #2a7fff;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: #2a7fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(42, 127, 255, 0.4);
+        }
+        
+        .btn i {
+            margin-left: 8px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 15px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #2a7fff;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #2a7fff;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .video-card {
+            background: rgba(35, 40, 55, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 3px solid #2a7fff;
+        }
+        
+        .video-info {
+            padding: 15px;
+        }
+        
+        .video-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #f0f0f0;
+            line-height: 1.4;
+        }
+        
+        .video-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        .about {
+            background: rgba(25, 30, 45, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .about p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #2a7fff;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(42, 127, 255, 0.4);
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 25px 15px;
+            text-align: center;
+            border-top: 2px solid #2a7fff;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-content p {
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .videos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 70px;
+            }
+            
+            .sidebar {
+                top: auto;
+                bottom: 0;
+                width: 100%;
+                height: 70px;
+                flex-direction: row;
+                padding: 0;
+                border-left: none;
+                border-top: 2px solid #2a7fff;
+                right: 0;
+            }
+            
+            .sidebar-logo {
+                display: none;
+            }
+            
+            .inverted-palestine-flag {
+                display: none;
+            }
+            
+            .sidebar-nav {
+                flex-direction: row;
+                justify-content: space-around;
+                width: 100%;
+                gap: 0;
+            }
+            
+            .sidebar-nav a {
+                padding: 10px 5px;
+                flex: 1;
+            }
+            
+            .sidebar-nav a span {
+                font-size: 0.7rem;
+            }
+            
+            .main-content {
+                margin-right: 0;
+                width: 100%;
+            }
+            
+            header {
+                width: 100%;
+                position: relative;
+                padding: 10px 15px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+                padding: 4px 8px;
+            }
+            
+            .hero {
+                padding: 120px 10px 60px;
+                min-height: 70vh;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .container {
+                padding: 60px 10px;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+                margin-bottom: 30px;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .about {
+                padding: 20px 15px;
+                margin-top: 30px;
+            }
+            
+            .about p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+            
+            .logo {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .logo img {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .palestine-flag {
+                height: 35px;
+                padding: 0 10px;
+            }
+            
+            .palestine-text {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .video-thumbnail {
+                height: 160px;
+            }
+            
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <!-- القائمة الجانبية -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <img src="/logo.png" alt="La3ba Logo">
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#home">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#videos">
+                <i class="fas fa-play-circle"></i>
+                <span>الفيديوهات</span>
+            </a>
+            <a href="#about">
+                <i class="fas fa-info-circle"></i>
+                <span>عن القناة</span>
+            </a>
+            <a href="#subscribe">
+                <i class="fas fa-bell"></i>
+                <span>اشترك</span>
+            </a>
+        </nav>
+        
+        <!-- علم فلسطين معكوس -->
+        <div class="inverted-palestine-flag"></div>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <img src="/logo.png" alt="La3ba Logo">
+                    <h1>La3ba</h1>
+                </div>
+                <!-- <div class="palestine-flag">
+                    <span class="palestine-text">فلسطين حرة</span>
+                </div> -->
+                <!-- <nav>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#videos">الفيديوهات</a></li>
+                        <li><a href="#about">عن القناة</a></li>
+                        <li><a href="#subscribe">اشترك</a></li>
+                    </ul>
+                </nav> -->
+            </div>
+        </header>
+
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h2>قناة La3ba على اليوتيوب</h2>
+                <p>استمتع بمحتوى ممتع من ماينكرافت وألعاب أخرى! انضم إلى مجتمعنا المكون من أكثر من 6.94 ألف مشترك</p>
+                <a href="https://www.youtube.com/@la3ba444/videos" class="btn">
+                    اشترك في القناة <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </section>
+
+        <section id="videos" class="container">
+            <h2 class="section-title">أحدث الفيديوهات</h2>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <img src="/kk.png" alt="فيديو 1" class="video-thumbnail">
+                    <div class="video-info">
+                        <h3 class="video-title">الوصف</h3>
+                        <div class="video-stats">
+                            <span>... مشاهدة</span>
+                            <span>منذ ....</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <img src="/vid.png" alt="فيديو 2" class="video-thumbnail">
+                    <div class="video-info">
+                        <h3 class="video-title">الوصف</h3>
+                        <div class="video-stats">
+                            <span>... مشاهدة</span>
+                            <span>منذ ...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <img src="/vid2.png" alt="فيديو 3" class="video-thumbnail">
+                    <div class="video-info">
+                        <h3 class="video-title">الوصف</h3>
+                        <div class="video-stats">
+                            <span>... مشاهدة</span>
+                            <span>منذ ...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <h2 class="section-title">عن القناة</h2>
+            <div class="about">
+                <p>مرحبًا بكم في قناة La3ba! نحن نركز على إنشاء محتوى ترفيهي وتعليمي حول لعبة ماينكرافت والألعاب الأخرى.</p>
+                <p>نحن مجتمع من اللاعبين المتحمسين الذين يحبون استكشاف عوالم ماينكرافت وبناء هياكل مذهلة وخوض التحديات المثيرة.</p>
+                <p>انضم إلينا في رحلتنا واستمتع بمغامراتنا في عالم الألعاب!</p>
+                
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@la3ba444/featured"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="subscribe" class="container">
+            <h2 class="section-title">اشترك في القناة</h2>
+            <div style="text-align: center;">
+                <p>لا تفوت أي فيديو جديد! اضغط على زر الاشتراك ولا تنس تفعيل الجرس للحصول على الإشعارات.</p>
+                <a href="https://www.youtube.com/@la3ba444/featured" class="btn" style="margin-top: 30px;">
+                    اشترك الآن <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <p>جميع الحقوق محفوظة © 2023 La3ba - قناة يوتيوب</p>
+                <p>Free Palestine - فلسطين حرة</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
